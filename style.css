@@ -5,12 +5,12 @@
 
 
 /* ---------- Typography ---------- */
-
+@import url("https://cdn.jsdelivr.net/gh/aaaakshat/cm-web-fonts@latest/fonts.css");
 :root {
     /* Fonts */
-    --font-heading: "Source Serif 4", Georgia, serif;
-    --font-body: "Source Serif 4", Georgia, serif;
-    --font-ui: "Inter", Arial, sans-serif;
+    --font-heading: "Computer Modern Serif", Georgia, serif;
+    --font-body: "Computer Modern Serif", Georgia, serif;
+    --font-ui: "Computer Modern Sans", Arial, sans-serif;
 
     /* Font sizes */
     --text-small: 0.9rem;
@@ -271,9 +271,14 @@ main {
    ========================================= */
 
 .table-wrapper {
-    width: 100%;
-    overflow-x: auto;
+    width: min(800px, 90vw);
     margin: 30px 0 50px;
+
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+
+    overflow-x: auto;
 }
 
 .gre-topics {
@@ -314,4 +319,56 @@ main {
 
 .gre-topics li {
     margin: 5px 0;
+}
+
+
+/* ---------- Physics Topics Table ---------- */
+
+.physics-topics {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+
+    font-family: var(--font-body);
+    font-size: 1.125rem;
+    line-height: 1.6;
+}
+
+.physics-topics th,
+.physics-topics td {
+    border: 1px solid #161616;
+    padding: 12px 15px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.physics-topics th {
+    font-weight: bold;
+    background-color: white;
+}
+
+/* Equal column widths */
+.physics-topics th:first-child,
+.physics-topics td:first-child {
+    width: 40%;
+}
+
+/* Bullet points */
+.physics-topics ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.physics-topics li {
+    margin: 2px 0;
+}
+
+/* Topic hyperlinks */
+.physics-topics a {
+    color: var(--text-color);
+    text-decoration: underline;
+}
+
+.physics-topics a:hover {
+    color: var(--accent);
 }
