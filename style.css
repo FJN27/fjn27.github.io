@@ -116,44 +116,51 @@ nav {
 
 .dropdown {
     position: relative;
+    display: flex;
+    align-items: center;
 }
 
-/* Physics dropdown button */
-.dropdown-button {
+/* Physics hyperlink */
+.physics-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     padding: 25px 0;
 
-    background: none;
-    border: none;
-
-    color: var(--text-color);
     font-family: var(--font-ui);
     font-size: 1rem;
+    color: var(--text-color);
+    text-decoration: none;
+}
 
-    cursor: pointer;
+.physics-link:hover {
+    color: var(--accent);
+}
+
+.dropdown-arrow {
+    font-size: 0.7rem;
 }
 
 /* Dropdown menu */
 .dropdown-menu {
     display: none;
-
     position: absolute;
     top: 100%;
     right: 0;
     z-index: 1000;
 
-    width: 250px;
+    width: 280px;
     padding: 8px 0;
 
     background: white;
-
     border: 1px solid #ddd;
     border-radius: 4px;
-
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
 }
 
-/* JavaScript adds this class when Physics is clicked */
-.dropdown-menu.show {
+/* Show menu when hovering or using keyboard navigation */
+.dropdown:hover .dropdown-menu,
+.dropdown:focus-within .dropdown-menu {
     display: block;
 }
 
@@ -162,15 +169,15 @@ nav {
     display: block;
     padding: 12px 20px;
 
-    color: var(--text-color);
     font-family: var(--font-ui);
+    color: var(--text-color);
     line-height: 1.4;
     text-decoration: none;
 }
 
-/* Highlight item when mouse is over it */
 .dropdown-menu a:hover {
     background-color: #f5f5f5;
+    color: var(--accent);
 }
 
 /* ---------- Main content ---------- */
